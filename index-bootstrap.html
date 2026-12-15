@@ -1,490 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <!-- Contains metadata and settings for the webpage -->
     <meta charset="UTF-8">
-
-    <!-- Makes the website responsive on mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO: Sets the page title displayed in browser tabs and search results -->
-    <title>Creative Branding & Web Design Studio | Brand Strategy</title>
-
-    <!-- SEO: Provides a short description of the webpage for search engines -->
-    <meta name="description" content="A creative design studio helping businesses build strong brands, visual identities and effective websites. Discover our process and start a project.">
-
-    <!-- SEO: Allows search engines to index the page and follow its links -->
-    <meta name="robots" content="index, follow">
-
-    <!-- SEO: Specifies the preferred URL of this webpage -->
-    <link rel="canonical" href="https://example.com/">
-
-    <!-- Open Graph: Controls how the website appears when shared on social media -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Creative Branding & Web Design Studio">
-    <meta property="og:description" content="Brand strategy, visual identity and websites that help businesses grow.">
-    <meta property="og:url" content="https://example.com/">
-    <meta property="og:image" content="https://example.com/images/social-preview.jpg">
-
-    <!-- Twitter Card: Controls how the website link appears on X/Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Creative Branding & Web Design Studio">
-    <meta name="twitter:description" content="Brand strategy, visual identity and websites for businesses.">
-    <meta name="twitter:image" content="https://example.com/images/social-preview.jpg">
-
-    <!-- Sets the browser theme color on supported mobile devices -->
-    <meta name="theme-color" content="#ffffff">
-
-    <!-- Connects to the CDN in advance to improve loading speed -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
-    <!-- Loads the Bootstrap CSS framework -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Loads the custom CSS stylesheet -->
-    <link rel="stylesheet" href="css/style.css">
+    <title>Bootstrap Example</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
 
-<!-- Contains all visible content of the webpage -->
 <body>
-
-    <!-- Header: Contains the website logo and navigation -->
     <header class="fixed-top">
-
-        <!-- Container: Centers the content and limits its width -->
         <div class="container">
-
-            <!-- Nav: Defines the main navigation of the website -->
-            <nav class="navbar navbar-expand-lg bg-1" aria-label="Main navigation">
-
-                <!-- Container-fluid: Holds the navigation elements -->
+            <nav class="navbar md:navbar-expand bg-1">
                 <div class="container-fluid">
-
-                    <!-- A: Creates the website logo and links to the homepage -->
-                    <a class="navbar-brand" href="#home">Navbar</a>
-
-                    <!-- Button: Opens the navigation menu on smaller screens -->
-                    <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavigation"
-                        aria-controls="mainNavigation"
-                        aria-expanded="false"
+                    <a class="navbar-brand" href="#">Navbar</a>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                        data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false"
                         aria-label="Toggle navigation">
-
-                        <!-- Span: Displays the Bootstrap menu icon -->
                         <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
+                    <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer"
+                        aria-labelledby="navbarDrawerLabel">
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="drawer-body mb-2 md:mb-0">
+                            <ul class="nav navbar-nav me-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">Link</a>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                                        Menu
+                                    </button>
+                                    <div class="menu">
+                                        <a class="menu-item" href="#">Action</a>
+                                        <a class="menu-item" href="#">Another action</a>
+                                        <hr class="menu-divider">
+                                        <a class="menu-item" href="#">Something else here</a>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                                </li>
+                            </ul>
+                            <button id="themeToggle" type="button" class="btn btn-outline-secondary">
+                                Switch to Dark Mode
+                            </button>
 
-                    <!-- Div: Contains the collapsible navigation menu -->
-                    <div class="collapse navbar-collapse" id="mainNavigation">
+                            <button type="button" class="btn-outline theme-primary">Primary</button>
 
-                        <!-- Ul: Creates a list of navigation links -->
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                            <!-- Li: Represents one navigation item -->
-                            <li class="nav-item">
-                                <!-- A: Links to the homepage section -->
-                                <a class="nav-link active" aria-current="page" href="#home">Home</a>
-                            </li>
-
-                            <!-- Li: Represents another navigation item -->
-                            <li class="nav-item">
-                                <!-- A: Links to the studio section -->
-                                <a class="nav-link" href="#studio">Studio</a>
-                            </li>
-
-                            <!-- Li: Contains a dropdown navigation menu -->
-                            <li class="nav-item dropdown">
-
-                                <!-- Button: Opens the dropdown menu -->
-                                <button class="nav-link dropdown-toggle" type="button"
-                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    Menu
-                                </button>
-
-                                <!-- Ul: Contains the dropdown links -->
-                                <ul class="dropdown-menu">
-
-                                    <!-- Li: Contains a dropdown link -->
-                                    <li><a class="dropdown-item" href="#process">Our process</a></li>
-
-                                    <!-- Li: Contains another dropdown link -->
-                                    <li><a class="dropdown-item" href="#contact">Start a project</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <!-- Button: Switches between light and dark mode -->
-                        <button id="themeToggle" type="button" class="btn btn-outline-secondary">
-                            Switch to Dark Mode
-                        </button>
-                    </div>
+                        </div>
+                    </dialog>
                 </div>
             </nav>
         </div>
     </header>
-
-    <!-- Main: Contains the main content of the webpage -->
     <main>
-
-        <!-- Section: Main hero section of the website -->
-        <section class="hero" id="home" aria-labelledby="hero-title">
-
-            <!-- Container: Centers the hero content -->
+        <section class="hero">
             <div class="container">
-
-                <!-- Row: Creates a Bootstrap grid row -->
-                <div class="row">
-
-                    <!-- Column: Contains the main heading and image -->
-                    <div class="col-12 col-lg-9">
-
-                        <!-- P: Displays a short introductory text -->
-                        <p class="text-xl fg-primary">Creative strategy and design</p>
-
-                        <!-- H1: Main page heading and important SEO element -->
-                        <h1 class="titel" id="hero-title">
-                            We make the case before we make the artwork
-                        </h1>
-
-                        <!-- Img: Displays the main image with alternative text -->
-                        <img class="hero-img" fetchpriority="high"
-                            src="https://silverweb.by/wp-content/uploads/2023/07/bootstrap.png"
-                            alt="Bootstrap web design framework illustration">
+                <div class="row mt-auto ">
+                    <div class="col-12 lg:col-9">
+                        <p class="text-xl fg-primary">Lorem ipsum dolor sit.</p>
+                        <h1 class="titel">We make the case
+                            before we make
+                            the artwork</h1>
                     </div>
                 </div>
-
-                <!-- Row: Contains three columns describing the studio -->
                 <div class="row">
+                    <div class="col-12 md:col-4">
+                        <p class="hero-text">What we do
 
-                    <!-- Column: Describes the services -->
-                    <div class="col-12 col-md-4">
-                        <p class="hero-text">
-                            <strong>What we do</strong><br>
-                            Brand strategy, identity systems and the websites that carry them. Nine people, no account layer.
-                        </p>
+                            Brand strategy, identity systems and the websites that carry them. Nine people, no account
+                            layer.</p>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <p class="hero-text">Who for
 
-                    <!-- Column: Describes the target clients -->
-                    <div class="col-12 col-md-4">
-                        <p class="hero-text">
-                            <strong>Who for</strong><br>
-                            Businesses at the point where the thing that got them here stops working — usually £2m to £40m turnover.
-                        </p>
+                            Businesses at the point where the thing that got them here stops working — usually £2m to
+                            £40m turnover.</p>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <p class="hero-text">How it starts
 
-                    <!-- Column: Explains how a project starts -->
-                    <div class="col-12 col-md-4">
-                        <p class="hero-text">
-                            <strong>How it starts</strong><br>
-                            A paid discovery, two to three weeks, delivered whether or not you go on to the main project.
-                        </p>
+                            A paid discovery, two to three weeks, delivered whether or not you go on to the main
+                            project.</p>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- Section: Provides information about the design studio -->
-        <section class="studio" id="studio" aria-labelledby="studio-title">
-
-            <!-- Container: Centers the studio content -->
+        <section class="studio">
             <div class="container">
-
-                <!-- Row: Holds the section heading and description -->
                 <div class="row">
-
-                    <!-- Column: Contains the studio heading -->
-                    <div class="col-12 col-lg-5">
-                        <!-- H2: Second-level heading for the studio section -->
-                        <h2 id="studio-title">The studio</h2>
+                    <div class="row">
+                        <div class="col-12 lg:col-5">
+                            <h2>The studio</h2>
+                        </div>
+                        <div class="col-12 lg:col-7">
+                            <p>Nine people above a bike shop in Leeds. Everyone here does the work — there is no account
+                                layer between you and whoever
+                                is holding the pen.</p>
+                        </div>
                     </div>
-
-                    <!-- Column: Contains the studio description -->
-                    <div class="col-12 col-lg-7">
-                        <p>
-                            Nine people above a bike shop in Leeds. Everyone here does the work — there is no account layer between you and whoever is holding the pen.
-                        </p>
+                    <div class="col-12 sm:col-6 lg:col-3">
+                        <img src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg" alt="">
+                        <h4>Dmitry Nagiew</h4>
+                        <p>Dima nagiew lisena zalisena, lisaya bashka daet pirozhka.</p>
                     </div>
-                </div>
-
-                <!-- Row: Creates a responsive grid of team members -->
-                <div class="row">
-
-                    <!-- Column: First team member card -->
-                    <div class="col-12 col-sm-6 col-lg-4">
-
-                        <!-- Img: Displays the team member's photograph -->
-                        <img loading="lazy"
-                            src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg"
-                            alt="Portrait of Dmitry Nagiew">
-
-                        <!-- H3: Displays the team member's name -->
-                        <h3>Dmitry Nagiew</h3>
-
-                        <!-- P: Provides information about the team member -->
-                        <p>Dima Nagiew is part of the creative studio team.</p>
+                    <div class="col-12 sm:col-6 lg:col-3">
+                        <img src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg" alt="">
+                        <h4>Dmitry Nagiew</h4>
+                        <p>Dima nagiew lisena zalisena, lisaya bashka daet pirozhka.</p>
                     </div>
-
-                    <!-- Column: Second team member card -->
-                    <div class="col-12 col-sm-6 col-lg-4">
-
-                        <!-- Img: Displays the team member's photograph -->
-                        <img loading="lazy"
-                            src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg"
-                            alt="Portrait of a studio team member">
-
-                        <!-- H3: Displays the team member's name -->
-                        <h3>Dmitry Nagiew</h3>
-
-                        <!-- P: Provides information about the team member -->
-                        <p>Dima Nagiew is part of the creative studio team.</p>
+                    <div class="col-12 sm:col-6 lg:col-3">
+                        <img src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg" alt="">
+                        <h4>Dmitry Nagiew</h4>
+                        <p>Dima nagiew lisena zalisena, lisaya bashka daet pirozhka.</p>
                     </div>
-
-                    <!-- Column: Third team member card -->
-                    <div class="col-12 col-sm-6 col-lg-4">
-
-                        <!-- Img: Displays the team member's photograph -->
-                        <img loading="lazy"
-                            src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg"
-                            alt="Portrait of a studio team member">
-
-                        <!-- H3: Displays the team member's name -->
-                        <h3>Dmitry Nagiew</h3>
-
-                        <!-- P: Provides information about the team member -->
-                        <p>Dima Nagiew is part of the creative studio team.</p>
+                    <div class="col-12 sm:col-6 lg:col-3">
+                        <img src="https://i.pinimg.com/736x/af/f2/56/aff256533b63c7a5481cd35f6ed5add5.jpg" alt="">
+                        <h4>Dmitry Nagiew</h4>
+                        <p>Dima nagiew lisena zalisena, lisaya bashka daet pirozhka.</p>
                     </div>
                 </div>
             </div>
+
         </section>
-
-        <!-- Section: Explains the studio's project process -->
-        <section class="studio" id="process" aria-labelledby="process-title">
-
-            <!-- Container: Centers the process content -->
+        <section class="studio">
             <div class="container">
-
-                <!-- Row: Contains the process heading and introduction -->
                 <div class="row">
-
-                    <!-- Column: Contains the process heading -->
-                    <div class="col-12 col-lg-5">
-                        <!-- H2: Heading for the process section -->
-                        <h2 id="process-title">Our process</h2>
+                    <div class="row">
+                        <div class="col-12 lg:col-5">
+                            <h2>The studio</h2>
+                        </div>
+                        <div class="col-12 lg:col-7">
+                            <p>Nine people above a bike shop in Leeds. Everyone here does the work — there is no account
+                                layer between you and whoever
+                                is holding the pen.</p>
+                        </div>
                     </div>
-
-                    <!-- Column: Contains the introduction -->
-                    <div class="col-12 col-lg-7">
-                        <p>A clear process keeps every project focused, collaborative and moving forward.</p>
+                    <div class="row">
+                        <div class="col-12 nd:col-6 lg:col-3">
+                            <span>
+                                <h4 class="nt-s">Discovery</h4>
+                            </span>
+                            <p class="fg-socondary">Two to throp wooks. Interviows, audit.
+                        </div>
+                        <div>
+                            <div class="co1-12 md:col-6 lg:col-3"></div>
+                            <span>02</span>
+                        </div>
+                        <h4 class-nt-5>Directlonc</h4>
+                        <p class-fg-secondary>Two routes. not six. Each one argued rat
                     </div>
-                </div>
-
-                <!-- Row: Creates four responsive process columns -->
-                <div class="row">
-
-                    <!-- Column: First project stage -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <!-- Span: Displays the stage number -->
-                        <span>01</span>
-
-                        <!-- H3: Names the first stage -->
-                        <h3>Discovery</h3>
-
-                        <!-- P: Describes the discovery stage -->
-                        <p>Two to three weeks. Interviews, research and audit.</p>
-                    </div>
-
-                    <!-- Column: Second project stage -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <span>02</span>
-                        <h3>Direction</h3>
-                        <p>Two routes, not six. Each one is carefully considered.</p>
-                    </div>
-
-                    <!-- Column: Third project stage -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <span>03</span>
-                        <h3>Identity</h3>
-                        <p>Identity system and front-end development in parallel.</p>
-                    </div>
-
-                    <!-- Column: Fourth project stage -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <span>04</span>
-                        <h3>Rollout</h3>
-                        <p>Handover, training and ongoing support.</p>
-                    </div>
+                    <div class="col-12 nd:col-6 1g:col"></div>
+                    <span>03</span>
+                    <h4 class="nt-5 Fu1lde-ha">
+                        <p Class="tg-secondary">Identity syster and front-end in paralle
+                        <div class="col-12-nd:col-6 1g:col-3">
+                            <span>04</span>
+                            <h4 class="nt-s">Rolloutc</h4>
+                            <p class="fg-secondary">Handover, training, and a retalned
+                                day.
+                        </div>
                 </div>
             </div>
+            </div>
+
         </section>
-
-        <!-- Section: Contains contact information and the project form -->
-        <section class="start-project" id="contact" aria-labelledby="contact-title">
-
-            <!-- Container: Centers the contact content -->
+        <section class="start-project">
             <div class="container">
-
-                <!-- Row: Separates the information and form into columns -->
                 <div class="row">
+                    <div class="col-12 lg:col-5">
+                        <h2>Start a project</h2>
+                        <p>Tell us roughly what is going on. A director reads every enquiry and replies within a working
+                            day, including the ones we turn down.</p>
 
-                    <!-- Column: Contains project information and prices -->
-                    <div class="col-12 col-lg-5">
-
-                        <!-- H2: Heading for the contact section -->
-                        <h2 id="contact-title">Start a project</h2>
-
-                        <!-- P: Invites visitors to contact the studio -->
-                        <p>
-                            Tell us roughly what is going on. A director reads every enquiry and replies within a working day, including the ones we turn down.
-                        </p>
-
-                        <!-- Ul: Creates a list of prices and project details -->
                         <ul class="list-group list-group-flush">
-
-                            <!-- Li: Displays the discovery price -->
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>Discovery</span>
-                                <span>From £8,000</span>
+                            <li class="list-group-item d-flex justify-content-between"><span>DiscoveryFrom</span>
+                                <span>£8,000</span>
                             </li>
-
-                            <!-- Li: Displays the identity system price -->
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>Identity system</span>
-                                <span>From £28,000</span>
+                            <li class="list-group-item d-flex justify-content-between"><span>Identity system </span>
+                                <span>From £28,000
+                                </span>
                             </li>
+                            <li class="list-group-item d-flex justify-content-between"><span>Website </span> <span>From
+                                    £24,000
+                                </span></li>
+                            <li class="list-group-item d-flex justify-content-between"><span>Typical lead time
+                                </span> <span>6 — 10 weeks
+                                </span></li>
 
-                            <!-- Li: Displays the website price -->
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>Website</span>
-                                <span>From £24,000</span>
-                            </li>
 
-                            <!-- Li: Displays the estimated project duration -->
-                            <li class="list-group-item d-flex justify-content-between">
-                                <span>Typical lead time</span>
-                                <span>6–10 weeks</span>
-                            </li>
                         </ul>
                     </div>
-
-                    <!-- Column: Contains the contact form -->
-                    <div class="col-12 col-lg-7">
-
-                        <!-- Form: Collects information from visitors -->
-                        <form action="#" method="post">
-
-                            <!-- Div: Groups the email label and input -->
+                    <div class="col-12 lg:col-7">
+                        <form>
                             <div class="mb-3">
-
-                                <!-- Label: Describes the email input -->
-                                <label for="contactEmail" class="form-label">Email address</label>
-
-                                <!-- Input: Allows visitors to enter their email address -->
-                                <input type="email" class="form-control" id="contactEmail"
-                                    name="email" autocomplete="email" required>
+                                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                                <div id="emailHelp" class="form-text">We’ll never share your email with anyone else.
+                                </div>
                             </div>
-
-                            <!-- Div: Groups the name label and input -->
                             <div class="mb-3">
-
-                                <!-- Label: Describes the name input -->
-                                <label for="contactName" class="form-label">Your name</label>
-
-                                <!-- Input: Allows visitors to enter their name -->
-                                <input type="text" class="form-control" id="contactName"
-                                    name="name" autocomplete="name" required>
+                                <label for="exampleInputPassword1" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="exampleInputPassword1">
                             </div>
-
-                            <!-- Div: Groups the message label and textarea -->
+                            <div class="mb-3 form-field">
+                            </div>
                             <div class="mb-3">
-
-                                <!-- Label: Describes the message field -->
-                                <label for="contactMessage" class="form-label">Tell us about your project</label>
-
-                                <!-- Textarea: Allows visitors to write a longer message -->
-                                <textarea class="form-control" id="contactMessage"
-                                    name="message" rows="5" required></textarea>
+                                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                                <div id="emailHelp" class="form-text">We’ll never share your email with anyone else.
+                                </div>
                             </div>
-
-                            <!-- Button: Submits the contact form -->
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="exampleInputPassword1">
+                            </div>
+                            <div class="mb-3 form-field">
+                                <input type="checkbox" id="exampleCheck1" class="check">
+                                <label for="exampleCheck1">Check me out</label>
+                            </div>
+                            <button type="submit" class="btn-solid theme-primary">Submit</button>
                         </form>
+
                     </div>
+
+
                 </div>
+
             </div>
         </section>
+
     </main>
 
-    <!-- Footer: Contains copyright and additional website information -->
-    <footer class="py-4">
 
-        <!-- Container: Aligns footer content with the main website content -->
-        <div class="container">
-
-            <!-- P: Displays copyright information -->
-            <p class="mb-0">&copy; 2026 Creative Studio. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Script: Loads Bootstrap JavaScript components -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Script: Contains the light and dark theme switching functionality -->
     <script>
-
-        // Finds the theme toggle button by its ID.
         const toggleBtn = document.getElementById('themeToggle');
-
-        // Gets the root HTML element where the theme attribute will be applied.
         const rootEl = document.documentElement;
 
-        // Gets the saved theme or checks the user's system preference.
+        // 1. Determine initial theme (saved preference or system default)
         const getPreferredTheme = () => {
-
-            // Reads the saved theme from local storage.
             const savedTheme = localStorage.getItem('bs-theme');
-
-            // Returns the saved theme if one exists.
             if (savedTheme) return savedTheme;
-
-            // Checks whether the user prefers dark mode.
-            return window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         };
 
-        // Applies the selected theme and updates the button text.
+        // 2. Apply theme and update button text
         const applyTheme = (theme) => {
-
-            // Sets the Bootstrap theme attribute.
             rootEl.setAttribute('data-bs-theme', theme);
-
-            // Saves the selected theme in local storage.
             localStorage.setItem('bs-theme', theme);
-
-            // Updates the button text depending on the active theme.
-            toggleBtn.textContent = theme === 'dark'
-                ? 'Switch to Light Mode'
-                : 'Switch to Dark Mode';
+            toggleBtn.textContent = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
         };
 
-        // Applies the preferred theme when the page loads.
+        // Initialize on load
         applyTheme(getPreferredTheme());
 
-        // Switches between light and dark mode when the button is clicked.
+        // 3. Toggle on button click
         toggleBtn.addEventListener('click', () => {
-
-            // Gets the currently active theme.
             const currentTheme = rootEl.getAttribute('data-bs-theme');
-
-            // Selects the opposite theme.
             const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-            // Applies the new theme.
             applyTheme(nextTheme);
         });
 
     </script>
+
+
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+        crossorigin="anonymous"></script>
 </body>
+
 </html>
